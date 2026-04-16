@@ -22,11 +22,6 @@
             // Инициализация игрового поля
             for (int I = 0; I < GameField.Length; I += 3) 
             {
-                // Инициализируем как пустые значения, иначе будет как null
-                GameField[I] = "";
-                GameField[I + 1] = "";
-                GameField[I + 2] = "";
-
                 // Отрисовка
                 WriteInfo("-------");
                 WriteInfo($"|{I + 1}|{I + 2}|{I + 3}|");
@@ -132,10 +127,11 @@
                 int Second = Lines[I, 1];
                 int Third = Lines[I, 2];
 
-                if (GameField[First] == GameField[Second] && GameField[Second] == GameField[Third])
+                if (GameField[First] != null &&
+                    GameField[First] == GameField[Second] &&
+                    GameField[Second] == GameField[Third])
                 {
-                    if (GameField[First] == "O" || GameField[First] == "X")
-                        return true;
+                    return true;
                 }
             }
 
@@ -154,16 +150,37 @@
         // Формируем поле с новыми данными
         static void PrintGameField()
         {
+            string A;
+            string B;
+            string C;
+
             for (int I = 0; I < GameField.Length; I += 3)
             {
                 WriteInfo("-------");
-                if (GameField[I] == "")
-                    GameField[I] = (I + 1).ToString();
-                if (GameField[I + 1] == "")
-                    GameField[I + 1] = (I + 2).ToString();
-                if (GameField[I + 2] == "")
-                    GameField[I + 2] = (I + 3).ToString();
-                WriteInfo($"|{GameField[I]}|{GameField[I + 1]}|{GameField[I + 2]}|");
+
+                // Чтобы сделать подсветку, не ломая текущее добавлен ещё один цикл
+                // по каждому символу
+                for (int J = 0; J < 3; J++)
+                {
+                    string Value;
+                    int Index = I + J;
+                    Console.Write("|");
+                    if (GameField[Index] == null)
+                        Value = (Index + 1).ToString();
+                    else
+                        Value = GameField[Index];
+
+                    if (Value == "0")
+                        Console.ForegroundColor = ConsoleColor.Red;
+                    else
+                    if (Value == "X")
+                        Console.ForegroundColor = ConsoleColor.Blue;
+                    else
+                        Console.ResetColor();
+                    Console.Write($"{Value}");
+                    Console.ResetColor();
+                }
+                WriteInfo("|");
             }
             WriteInfo("-------");
         }
