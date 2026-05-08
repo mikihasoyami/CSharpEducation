@@ -4,10 +4,15 @@ using System.Text;
 
 namespace PhoneBook
 {
-    internal class Abonent
+    public class Abonent
     {
-        public string PhoneNumber;
-        public string Name;
+        public string PhoneNumber { get; set; }
+        public string Name { get; set; }
+        public Abonent(string Name, string PhoneNumber)
+        {
+            this.Name = Name;
+            this.PhoneNumber = PhoneNumber;
+        }
 
     }
 }
