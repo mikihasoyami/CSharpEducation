@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/PhoneBook/">
+    <Project Path="PhoneBook/PhoneBook.csproj" Id="9a7a4879-3b67-4d01-93f8-2dc77ceedba2" />
+  </Folder>
   <Project Path="Task1/Task1.csproj" />
   <Project Path="TicTacToe/TicTacToe.csproj" Id="ea5cddad-7403-4b6c-95bd-777f751af86f" />
 </Solution> 
